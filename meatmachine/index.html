@@ -2,127 +2,377 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MEAT_MACHINE.EXE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>UPSTREAM ISSUE // MEAT_MACHINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: "CustomTypewriter";
+      src: url("../assets/custom-typewriter.woff2") format("woff2"),
+           url("../assets/custom-typewriter.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      /* Pearlescent */
+      --violet: #4B0082;
+      --violet-hi: #8A2BE2;
+      --turq: #00A693;
+      --turq-hi: #00CED1;
+
+      /* Metallic Iridescence */
+      --emerald: #046307;
+      --emerald-hi: #50C878;
+      --royal: #0047AB;
+      --cobalt: #002366;
+
+      /* Matte Metal */
+      --bronze: #804A00;
+      --bronze-hi: #CD7F32;
+      --gold: #D4AF37;
+      --gold-hi: #FFD700;
+
+      /* Reds + Pomegranate + Soft Pink */
+      --crimson: #A8201A;
+      --vermilion: #E8220B;
+      --pomegranate: #9B1131;
+      --soft-pink: #F2A7B8;
+
+      /* Bone & Ink */
+      --bone: #F0E4CC;
+      --bone-mid: #D8C5A0;
+      --bone-dim: #A8916E;
+      --ink: #0E0B12;
+      --ink-card: #130F18;
+
+      --type: "CustomTypewriter", "Special Elite", "Courier New", monospace;
+    }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      background: radial-gradient(circle at top, #241933 0%, #0e0b14 70%);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #f4effa;
+      padding: 0;
+      min-height: 100dvh;
+      color: var(--bone);
+      font-family: var(--type);
+      /* Pearlescent Violet + Turquoise mother-of-pearl backdrop */
+      background-color: #0b0812;
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(138, 43, 226, 0.36) 0%, rgba(75, 0, 130, 0.16) 34%, transparent 62%),
+        radial-gradient(circle at 86% 24%, rgba(0, 206, 209, 0.28) 0%, rgba(0, 166, 147, 0.14) 32%, transparent 60%),
+        radial-gradient(circle at 74% 86%, rgba(155, 17, 49, 0.24) 0%, transparent 52%),
+        radial-gradient(circle at 22% 82%, rgba(0, 166, 147, 0.22) 0%, rgba(75, 0, 130, 0.18) 38%, transparent 65%),
+        linear-gradient(145deg, #0d0718 0%, #091319 52%, #130916 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(26px, env(safe-area-inset-bottom));
     }
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 6, 14, 0.72);
-      backdrop-filter: blur(6px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-    }
-    .modal {
+
+    .stage {
       width: 100%;
-      max-width: 480px;
-      background: #171222;
-      border: 1.5px solid #f5c542;
+      max-width: 390px;
+      position: relative;
+    }
+
+    /* Matte Bronze & Gold outer hardware frame */
+    .frame {
+      position: relative;
+      padding: 2.5px;
       border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 24px rgba(245, 197, 66, 0.16);
-      overflow: hidden;
-      animation: pop 0.22s ease-out;
+      background: linear-gradient(
+        145deg,
+        var(--gold-hi) 0%,
+        var(--gold) 22%,
+        var(--bronze-hi) 50%,
+        var(--bronze) 78%,
+        var(--gold) 100%
+      );
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(138, 43, 226, 0.2),
+        0 0 22px rgba(0, 206, 209, 0.14);
     }
-    @keyframes pop {
-      from { opacity: 0; transform: scale(0.94) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+
+    .modal {
+      position: relative;
+      background:
+        radial-gradient(ellipse at top right, rgba(0, 206, 209, 0.08), transparent 48%),
+        radial-gradient(ellipse at bottom left, rgba(138, 43, 226, 0.1), transparent 50%),
+        var(--ink-card);
+      border-radius: 13.5px;
+      overflow: visible;
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
-    .titlebar {
+
+    /* Floating embroidered beetle patch */
+    .patch-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -36px;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .patch-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Metallic Iridescent Beetle-Wing Header Bar (Emerald + Royal Blue) */
+    .bar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      background: linear-gradient(90deg, #2a1d42, #1f1630);
-      border-bottom: 1px solid rgba(245, 197, 66, 0.28);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px 13px 0 0;
+      background:
+        linear-gradient(125deg,
+          var(--cobalt) 0%,
+          var(--royal) 28%,
+          var(--emerald) 62%,
+          var(--emerald-hi) 84%,
+          var(--royal) 100%);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .bar-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
       font-size: 12px;
-      font-weight: 700;
-      color: #ffe28a;
+      letter-spacing: 0.7px;
+      color: var(--bone);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+      min-width: 0;
+    }
+
+    .alert-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: radial-gradient(circle at 35% 35%, var(--soft-pink), var(--vermilion) 65%, var(--crimson));
+      box-shadow: 0 0 8px rgba(232, 34, 11, 0.85);
+    }
+
+    .x-btn {
+      background: rgba(14, 11, 18, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--soft-pink);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .body {
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .row {
+      background: linear-gradient(135deg, rgba(240, 228, 204, 0.045), rgba(155, 17, 49, 0.06));
+      border: 1px solid rgba(205, 127, 50, 0.34);
+      border-left: 3px solid var(--pomegranate);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .row.pearl-edge {
+      border-left-color: var(--turq-hi);
+      background: linear-gradient(135deg, rgba(75, 0, 130, 0.14), rgba(0, 166, 147, 0.08));
+    }
+
+    .row.metal-edge {
+      border-left-color: var(--gold);
+      background: linear-gradient(135deg, rgba(128, 74, 0, 0.16), rgba(242, 167, 184, 0.06));
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--soft-pink);
+      margin-bottom: 3px;
+    }
+    .row.pearl-edge .label { color: var(--turq-hi); }
+    .row.metal-edge .label { color: var(--gold-hi); }
+
+    .row p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--bone);
+    }
+
+    .row strong {
+      color: var(--soft-pink);
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-color: var(--pomegranate);
+      text-underline-offset: 3px;
+    }
+
+    /* Matte Bronze/Gold Hairline Divider */
+    .divider {
+      height: 1px;
+      margin: 2px 14px 0;
+      background: linear-gradient(90deg, transparent, var(--bronze-hi), var(--gold), var(--bronze-hi), transparent);
+      opacity: 0.7;
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px 13px;
+    }
+
+    .sig-wrap {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .sig-img {
+      height: 22px;
+      max-width: 155px;
+      object-fit: contain;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    .sig-fallback {
+      font-size: 11px;
+      color: var(--bone-dim);
       letter-spacing: 0.5px;
     }
-    .close-x {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f4effa;
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
+
+    /* Metallic Iridescent Action Button */
+    .ok-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(135deg, var(--cobalt) 0%, var(--royal) 35%, var(--emerald) 72%, var(--emerald-hi) 100%);
+      color: var(--bone);
+      font-family: var(--type);
+      font-size: 12.5px;
+      letter-spacing: 0.7px;
       cursor: pointer;
-      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-    .body {
-      padding: 18px 18px 14px;
-      font-size: 14.5px;
-      line-height: 1.55;
+    .ok-btn:active { transform: translateY(1px); }
+
+    .dismissed {
+      display: none;
+      text-align: center;
+      padding: 18px 16px;
+      border-radius: 14px;
+      background: rgba(19, 15, 24, 0.9);
+      border: 1.5px solid var(--bronze-hi);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
-    .body p { margin: 0 0 13px; }
-    .body p:last-child { margin-bottom: 0; }
-    .footer {
-      display: flex;
-      justify-content: flex-end;
-      padding: 6px 18px 16px;
-    }
-    .btn {
-      padding: 9px 18px;
-      border-radius: 10px;
+    .dismissed.show { display: block; }
+    .dismissed p {
+      margin: 0 0 12px;
       font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      border: 1px solid #ffe28a;
-      background: #f5c542;
-      color: #160f24;
+      color: var(--bone-mid);
     }
-    .reopen { display: none; text-align: center; }
-    .reopen.show { display: block; }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="reopen" id="reopen-box">
-    <p style="color:#b8abc9;margin-bottom:12px;">Notice dismissed. Background engine still running.</p>
-    <button class="btn" id="reopen-btn" type="button">Reopen Spec Sheet</button>
-  </div>
+  <div class="stage">
+    <div class="frame" id="frame">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Upstream Issue Notice">
+        <div class="bar">
+          <div class="bar-title">
+            <span class="alert-dot"></span>
+            <span>UPSTREAM ISSUE // MEAT_MACHINE</span>
+          </div>
+          <button class="x-btn" id="x-btn" type="button" aria-label="Close">✕</button>
+        </div>
 
-  <div class="backdrop" id="backdrop">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="titlebar">
-        <span>⚠ SYSTEM NOTICE // MEAT_MACHINE.EXE</span>
-        <button class="close-x" id="x-btn" type="button" aria-label="Close">✕</button>
+        <div class="patch-wrap" id="patch-wrap">
+          <img
+            class="patch-img"
+            src="../assets/upstream-issue.png"
+            alt="Upstream Issue"
+            onerror="document.getElementById('patch-wrap').classList.add('hidden')"
+          >
+        </div>
+
+        <div class="body">
+          <div class="row pearl-edge">
+            <span class="label">Wiring</span>
+            <p>3D systems brain + hair-trigger anomaly radar (2e).</p>
+          </div>
+
+          <div class="row">
+            <span class="label">Memory</span>
+            <p><strong>Cooked.</strong></p>
+          </div>
+
+          <div class="row metal-edge">
+            <span class="label">Filter</span>
+            <p>Disabled—blunt/crass output frees up RAM for nonstop background processing.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="foot">
+          <div class="sig-wrap">
+            <img
+              class="sig-img"
+              src="../assets/sugar-peonies-logo.png"
+              alt="Sugar Peonies"
+              onerror="this.classList.add('hidden');document.getElementById('sig-fb').classList.remove('hidden');"
+            >
+            <span class="sig-fallback hidden" id="sig-fb">sugar•peonies</span>
+          </div>
+          <button class="ok-btn" id="ok-btn" type="button">FAIR ENOUGH</button>
+        </div>
       </div>
-      <div class="body">
-        <p>My brain doesn't really think in memorized words or textbook steps—it builds 3D mental blueprints of how whole systems work, and it has a hair-trigger radar for spotting the tiniest thing that's "off" or broken. Basically, school tests how well you can memorize an owner's manual; my brain ignores the manual, pops the hood, immediately sees how the engine works in 3D, and hears the one loose bolt rattling from across the parking lot.</p>
-        <p>The trade-off is that my memory is horrible (my brain refuses to waste space filing away rote details), and my speech tends to be blunt or crass—not to be edgy, just because skipping the polite social filter saves mental bandwidth for all the automatic background processing running nonstop. It's a rare combo—especially in women—and because school only measures rote memorization and verbal polish, it's the exact kind of 2e brain that falls right through the cracks.</p>
-      </div>
-      <div class="footer">
-        <button class="btn" id="ok-btn" type="button">Understood</button>
-      </div>
+    </div>
+
+    <div class="dismissed" id="dismissed">
+      <p>Notice dismissed. Background engine still running.</p>
+      <button class="ok-btn" id="reopen-btn" type="button">REOPEN</button>
     </div>
   </div>
 
   <script>
-    const backdrop = document.getElementById("backdrop");
-    const reopenBox = document.getElementById("reopen-box");
-    const dismiss = () => {
-      backdrop.classList.add("hidden");
-      reopenBox.classList.add("show");
+    const frame = document.getElementById("frame");
+    const dismissed = document.getElementById("dismissed");
+    const closeBox = () => {
+      frame.classList.add("hidden");
+      dismissed.classList.add("show");
     };
-    document.getElementById("ok-btn").onclick = dismiss;
-    document.getElementById("x-btn").onclick = dismiss;
+    document.getElementById("ok-btn").onclick = closeBox;
+    document.getElementById("x-btn").onclick = closeBox;
     document.getElementById("reopen-btn").onclick = () => {
-      backdrop.classList.remove("hidden");
-      reopenBox.classList.remove("show");
+      frame.classList.remove("hidden");
+      dismissed.classList.remove("show");
     };
   </script>
 </body>
